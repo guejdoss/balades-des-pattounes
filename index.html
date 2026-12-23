@@ -27,7 +27,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Les Balades des Pattounes", "description": "Promenade et visites pour chiens à Paris 17e (Batignolles, Ternes, Épinettes, Monceau), 8e, 9e, 18e, Levallois-Perret et Clichy. Rencontre offerte, photos et vidéos après chaque sortie.", "url": "https://guejdoss.github.io/balades-des-pattounes/", "image": "https://guejdoss.github.io/balades-des-pattounes/og-image.jpg", "logo": "https://guejdoss.github.io/balades-des-pattounes/apple-touch-icon.png", "telephone": "+33631350982", "priceRange": "€", "address": {"@type": "PostalAddress", "addressLocality": "Paris", "postalCode": "75017", "addressRegion": "Île-de-France", "addressCountry": "FR"}, "areaServed": ["Paris 17e", "Batignolles", "Épinettes", "Ternes", "Monceau", "Paris 8e", "Paris 9e", "Paris 18e", "Levallois-Perret", "Clichy"], "sameAs": ["https://www.instagram.com/les_balades_des_pattounes/"], "founder": {"@type": "Person", "name": "Einat Guedj"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: a calm neighbourhood journal — airy serif headlines, a price list set like a menu, sage and blush washes */
+/* Layout: a calm neighbourhood journal, airy serif headlines, a price list set like a menu, sage and blush washes */
 :root{
   --bg:#fcfbf8; --paper:#ffffff; --ink:#3a4542; --muted:#76807c; --line:#e7e9e2;
   --sage:#7e9e89; --sage-deep:#5f8170; --sage-soft:#eef4ee; --blush:#f8e6df; --blush-ink:#c07a66; --butter:#f8ecc6;
@@ -67,6 +67,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .btn.ghost:hover{background:var(--sage-soft)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 @media (max-width:780px){.navlinks{display:none}.brand{font-size:21px}}
+@media (max-width:420px){.brand{font-size:17px;gap:6px}.brand .paw{width:16px;height:16px}nav .wrap{gap:10px}nav .btn{padding-inline:16px}}
 
 .hero{padding-block:44px 12px}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
@@ -83,8 +84,8 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
 .arch svg g{fill:var(--sage)}
 .arch small{display:block;margin-top:10px;font-family:var(--body);font-style:normal;font-size:13px}
-.seal{position:absolute;left:-18px;bottom:36px;width:112px;height:112px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:18px;line-height:1.1;padding:12px;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(38,50,48,.12)}
-.seal em{display:block;font-size:13px;font-family:var(--body);font-style:normal;color:var(--muted);margin-top:4px}
+.seal{position:absolute;left:-18px;bottom:36px;width:128px;height:128px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:18px;line-height:1.1;padding:12px;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(38,50,48,.12)}
+.seal em{display:block;font-size:12px;line-height:1.25;font-family:var(--body);font-style:normal;color:var(--muted);margin-top:4px}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.seal{left:0}}
 
 .menu{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
@@ -423,7 +424,7 @@ img{max-width:100%}
 
 
 
-<footer><div class="wrap"><span class="brand">Les Balades des Pattounes</span><span>Promenade et visites de chiens · Paris 17e et alentours · <a class="tel" href="tel:+33631350982">06&nbsp;31&nbsp;35&nbsp;09&nbsp;82</a></span></div>
+<footer><div class="wrap"><span class="brand">Les Balades des Pattounes</span><span class="credit">Site créé par <a href="https://guejdoss.github.io/sites-web/studio/">Einat Guedj, studio IA</a></span><span>Promenade et visites de chiens · Paris 17e et alentours · <a class="tel" href="tel:+33631350982">06&nbsp;31&nbsp;35&nbsp;09&nbsp;82</a></span></div>
 </footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -501,5 +502,8 @@ if(!inArtifact && window.L){
 }
 </script>
 
+<!-- finitions : typographie française (espace insécable avant ? ! : ; ») et focus clavier visible -->
+<style>:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}</style>
+<script>(function(){if(!/^fr/i.test(document.documentElement.lang||''))return;function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest('script,style,textarea,code,pre'))continue;var v=n.nodeValue.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(v!==n.nodeValue)n.nodeValue=v;}}fix(document.body);})();</script>
 </body>
 </html>
